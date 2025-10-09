@@ -80,7 +80,8 @@ youevent-backend/
 ### 💻 Lancement local
 
 ```bash
-git clone https://github.com/<ton-user>/youevent-backend.git
+git clone https://github.com/MaryemKhaoua/YouEvent.git
+
 cd youevent-backend
 mvn spring-boot:run
 ```
