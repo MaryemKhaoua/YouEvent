@@ -1,4 +1,4 @@
-package org.example.youevent.entities;
+package org.example.youevent.entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

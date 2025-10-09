@@ -1,4 +1,4 @@
-package org.example.youevent.entities;
+package org.example.youevent.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
