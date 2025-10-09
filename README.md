@@ -82,7 +82,7 @@ youevent-backend/
 ```bash
 git clone https://github.com/MaryemKhaoua/YouEvent.git
 
-cd youevent-backend
+cd YouEvent
 mvn spring-boot:run
 ```
 
