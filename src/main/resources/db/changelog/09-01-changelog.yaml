@@ -1,0 +1,197 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1760019313628-1
+      author: PC
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_categories
+                  name: id
+                  type: BIGINT
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+            tableName: categories
+  - changeSet:
+      id: 1760019313628-2
+      author: PC
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_events
+                  name: id
+                  type: UUID
+              - column:
+                  name: title
+                  type: VARCHAR(255)
+              - column:
+                  name: description
+                  type: TEXT
+              - column:
+                  name: location
+                  type: VARCHAR(255)
+              - column:
+                  name: start_date
+                  type: DATETIME
+              - column:
+                  name: end_date
+                  type: DATETIME
+              - column:
+                  constraints:
+                    nullable: false
+                  name: capacity
+                  type: INT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: organizer_id
+                  type: UUID
+              - column:
+                  name: category_id
+                  type: BIGINT
+            tableName: events
+  - changeSet:
+      id: 1760019313628-3
+      author: PC
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_registrations
+                  name: id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: event_id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: user_id
+                  type: UUID
+              - column:
+                  name: created_at
+                  type: DATETIME
+              - column:
+                  name: status
+                  type: VARCHAR(255)
+            tableName: registrations
+  - changeSet:
+      id: 1760019313628-4
+      author: PC
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_users
+                  name: id
+                  type: UUID
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: email
+                  type: VARCHAR(255)
+              - column:
+                  name: password
+                  type: VARCHAR(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: role
+                  type: VARCHAR(255)
+            tableName: users
+  - changeSet:
+      id: 1760019313628-5
+      author: PC
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addUniqueConstraint:
+            columnNames: name
+            constraintName: uc_categories_name
+            tableName: categories
+  - changeSet:
+      id: 1760019313628-6
+      author: PC
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addUniqueConstraint:
+            columnNames: event_id, user_id
+            constraintName: uc_ef8ee9fc109b4e6da2e0ace83
+            tableName: registrations
+  - changeSet:
+      id: 1760019313628-7
+      author: PC
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addUniqueConstraint:
+            columnNames: email
+            constraintName: uc_users_email
+            tableName: users
+  - changeSet:
+      id: 1760019313628-8
+      author: PC
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: category_id
+            baseTableName: events
+            constraintName: FK_EVENTS_ON_CATEGORY
+            referencedColumnNames: id
+            referencedTableName: categories
+  - changeSet:
+      id: 1760019313628-9
+      author: PC
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: organizer_id
+            baseTableName: events
+            constraintName: FK_EVENTS_ON_ORGANIZER
+            referencedColumnNames: id
+            referencedTableName: users
+  - changeSet:
+      id: 1760019313628-10
+      author: PC
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: event_id
+            baseTableName: registrations
+            constraintName: FK_REGISTRATIONS_ON_EVENT
+            referencedColumnNames: id
+            referencedTableName: events
+  - changeSet:
+      id: 1760019313628-11
+      author: PC
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: user_id
+            baseTableName: registrations
+            constraintName: FK_REGISTRATIONS_ON_USER
+            referencedColumnNames: id
+            referencedTableName: users
+
